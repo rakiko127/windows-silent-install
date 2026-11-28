@@ -502,7 +502,7 @@ class InstallerTests(unittest.TestCase):
 
             copied = copy_offline_installer(source, offline_directory)
 
-            self.assertEqual(copied, offline_directory / "setup.exe")
+            self.assertEqual(copied, (offline_directory / "setup.exe").resolve())
             self.assertEqual(copied.read_bytes(), source.read_bytes())
             self.assertTrue(source.is_file())
 
